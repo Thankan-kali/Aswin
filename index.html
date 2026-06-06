@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes & Reminders</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="app-title">
+        <p class="eyebrow">Personal notes</p>
+        <h1 id="app-title">Notes & Reminders</h1>
+        <p class="hero-copy">Write quick notes, choose a reminder time, and keep everything saved in your browser.</p>
+      </section>
+
+      <section class="card composer" aria-labelledby="new-note-title">
+        <h2 id="new-note-title">Create a note</h2>
+        <form id="note-form">
+          <label for="note-text">Note text</label>
+          <textarea id="note-text" name="noteText" rows="5" placeholder="Type your note here..." required></textarea>
+
+          <label for="reminder-time">Reminder time</label>
+          <input id="reminder-time" name="reminderTime" type="datetime-local" required />
+
+          <button type="submit">Save note</button>
+        </form>
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="card notes-panel" aria-labelledby="notes-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Your list</p>
+            <h2 id="notes-title">Saved notes</h2>
+          </div>
+          <button id="notification-button" type="button" class="secondary-button">Enable notifications</button>
+        </div>
+        <div id="empty-state" class="empty-state">No notes yet. Add your first note above.</div>
+        <ul id="notes-list" class="notes-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="note-template">
+      <li class="note-card">
+        <div class="note-content">
+          <p class="note-text"></p>
+          <p class="note-time"></p>
+          <span class="status-pill"></span>
+        </div>
+        <button type="button" class="delete-button">Delete</button>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

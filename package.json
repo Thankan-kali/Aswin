@@ -1,0 +1,9 @@
+{
+  "name": "simple-notes-reminders",
+  "version": "1.0.0",
+  "description": "A simple browser notes app with reminder times.",
+  "scripts": {
+    "test": "node tests/notes.test.js"
+  },
+  "devDependencies": {}
+}
